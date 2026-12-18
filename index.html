@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WatchTogether</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header>
+  <h1>WatchTogether</h1>
+  <p>Arkadaşınla aynı filmi aynı anda izle — PC tarayıcı sürümü</p>
+</header>
+
+<section id="join">
+  <h2>Odaya katıl</h2>
+  <div class="field">
+    <label for="server-url">Sunucu adresi</label>
+    <input id="server-url" placeholder="wss://sunucu-adresin.onrender.com" autocomplete="off" />
+  </div>
+  <div class="field">
+    <label for="name">Adın</label>
+    <input id="name" placeholder="İzleyici" autocomplete="off" />
+  </div>
+  <div class="field">
+    <label for="room">Oda kodu</label>
+    <input id="room" placeholder="örn. FILM42" autocomplete="off" style="text-transform:uppercase" />
+  </div>
+  <button id="join-btn">Odaya katıl</button>
+  <div id="join-error"></div>
+</section>
+
+<section id="room" class="hidden">
+  <div class="topbar">
+    <span class="dot" id="conn-dot"></span>
+    <div class="names">
+      <div class="role" id="role-label">—</div>
+      <div class="members" id="members-label"></div>
+    </div>
+    <button class="leave-link" id="leave-btn">Odadan ayrıl</button>
+  </div>
+
+  <div>
+    <div class="video-wrap">
+      <video id="video" playsinline></video>
+    </div>
+    <div class="load-row">
+      <input id="url-input" placeholder="Video linki (mp4 / m3u8 / webm)" autocomplete="off" />
+      <button id="load-btn">Yükle</button>
+    </div>
+    <div id="room-error"></div>
+  </div>
+
+  <div class="chat-panel">
+    <div class="chat-log" id="chat-log"></div>
+    <div class="chat-input-row">
+      <input id="chat-input" placeholder="Mesaj yaz…" autocomplete="off" />
+      <button id="chat-send">Gönder</button>
+    </div>
+  </div>
+</section>
+
+<!-- Only native <video> + MP4/WebM is required to work; hls.js adds .m3u8 support on browsers
+     that don't play HLS natively (i.e. everything except Safari). Loaded from a CDN, so if the
+     PC has no internet beyond the sync server, plain mp4/webm links still work without it. -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
