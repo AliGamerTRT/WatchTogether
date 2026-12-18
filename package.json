@@ -1,0 +1,12 @@
+{
+  "name": "watchtogether-server",
+  "version": "1.0.0",
+  "description": "WebSocket signalling + room state server for the WatchTogether Android app",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
