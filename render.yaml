@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: watchtogether-server
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 8080
